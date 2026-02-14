@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Beloved, Eunice</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg,#ffeef8,#f8e1e9,#e8f5e8);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  height:100vh;
+  width:100vw;
+  overflow:hidden;
+  position:relative;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* HEART FIREWORKS */
+.heart-fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.heart-firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ff1493;
+  border-radius: 50%;
+  pointer-events: none;
+  font-size: 20px;
+}
+
+.heart-explosion {
+  position: absolute;
+  font-size: 28px;
+  color: #ff69b4;
+  pointer-events: none;
+  animation: heartExplode 2s ease-out forwards;
+}
+
+@keyframes heartExplode {
+  0% {
+    opacity: 1;
+    transform: scale(0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.8) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4) rotate(720deg);
+  }
+}
+
+.slide{
+  display:none;
+  width:80vw;
+  max-width:750px;
+  height:85vh;
+  max-height:700px;
+  background:rgba(255,255,255,0.95);
+  padding:40px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(255,182,193,0.5);
+  animation:fadeSlide 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow-y:auto;
+  backdrop-filter: blur(20px);
+  border:2px solid rgba(255,182,193,0.4);
+  position: absolute;
+  top: 7.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+}
+
+.valentine-question {
+  width:80vw;
+  max-width:750px;
+  height:85vh;
+  max-height:700px;
+  background:rgba(255,255,255,0.95);
+  padding:40px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(255,182,193,0.5);
+  backdrop-filter: blur(20px);
+  border:2px solid rgba(255,182,193,0.4);
+  position: absolute;
+  top: 7.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+}
+
+.valentine-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  position: relative;
+}
+
+.happy-text {
+  font-size: clamp(5rem, 15vw, 10rem);
+  font-weight: bold;
+  color: #ff1493;
+  text-shadow: 0 0 25px #ffb6c1, 0 0 50px #ff69b4;
+  animation: valentineGlow 2s ease-in-out infinite alternate;
+  margin: 0;
+  line-height: 1;
+  z-index: 1002;
+}
+
+.valentines-text {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: bold;
+  color: #ff69b4;
+  text-shadow: 0 0 20px #ffb6c1, 0 0 40px #ff1493;
+  animation: valentineGlow 2s ease-in-out infinite alternate 0.5s;
+  margin: 10px 0 0 0;
+  line-height: 1;
+}
+
+@keyframes valentineGlow {
+  from { 
+    text-shadow: 0 0 20px #ffb6c1, 0 0 40px #ff69b4, 0 0 60px #ff1493;
+    transform: scale(1);
+  }
+  to { 
+    text-shadow: 0 0 30px #ffb6c1, 0 0 50px #ff69b4, 0 0 80px #ff1493;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fadeSlide{
+  from{opacity:0; transform:translateX(-50%) translateY(40px) scale(0.95);}
+  to{opacity:1; transform:translateX(-50%) translateY(0) scale(1);}
+}
+
+.active{ display:block; animation:fadeSlide 1s ease; }
+
+button{
+  padding:20px 40px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#ffb6c1,#ff99cc,#ff69b4);
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  margin:20px;
+  font-weight:bold;
+  transition:all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow:0 12px 30px rgba(255,105,180,0.5);
+  text-shadow:0 1px 3px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before{
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:active::before{
+  width: 300px;
+  height: 300px;
+}
+
+button:active {
+  transform: scale(0.92) translateY(2px);
+  box-shadow: 0 8px 20px rgba(255,105,180,0.4);
+}
+
+button:hover{
+  transform:translateY(-5px) scale(1.05);
+  box-shadow:0 20px 40px rgba(255,105,180,0.7);
+  background:linear-gradient(135deg,#ff69b4,#ff99cc,#ffb6c1);
+}
+
+/* TRIANGLE POSITIONED CIRCLE BUTTONS */
+.menu-buttons {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1002;
+}
+
+.circle-btn {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: none;
+  font-size: 5rem;
+  background: linear-gradient(135deg, rgba(255,228,230,0.95), rgba(255,193,227,0.95), rgba(230,230,250,0.95));
+  color: #8b008b;
+  box-shadow: inset 0 0 40px rgba(255,182,193,0.6), 0 15px 40px rgba(255,182,193,0.4);
+  cursor: pointer;
+  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.circle-btn:nth-child(1) { 
+  transform: translateX(-80px);
+  animation: bounceLeft 3s ease-in-out infinite;
+}
+.circle-btn:nth-child(2) { 
+  animation: bounceCenter 3s ease-in-out infinite 0.3s;
+}
+.circle-btn:nth-child(3) { 
+  transform: translateX(80px);
+  animation: bounceRight 3s ease-in-out infinite 0.6s;
+}
+
+@keyframes bounceLeft {
+  0%, 100% { transform: translateX(-80px) translateY(0); }
+  50% { transform: translateX(-80px) translateY(-15px); }
+}
+
+@keyframes bounceCenter {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes bounceRight {
+  0%, 100% { transform: translateX(80px) translateY(0); }
+  50% { transform: translateX(80px) translateY(-15px); }
+}
+
+.circle-btn:hover {
+  transform: scale(1.15) rotate(360deg);
+  box-shadow: inset 0 0 60px rgba(255,182,193,0.8), 0 25px 60px rgba(255,182,193,0.7);
+  font-size: 5.5rem;
+  z-index: 1003;
+}
+
+.circle-btn:active {
+  transform: scale(0.95) rotate(-15deg);
+}
+
+input{
+  padding:20px;
+  border-radius:25px;
+  border:3px solid #ffb6c1;
+  width:70%;
+  font-size:22px;
+  margin:25px 0;
+  box-shadow:0 12px 30px rgba(255,182,193,0.5);
+  background:rgba(255,255,255,0.95);
+  transition:all 0.3s ease;
+}
+
+input:focus{
+  outline:none;
+  border-color:#ff69b4;
+  box-shadow:0 12px 35px rgba(255,105,180,0.6);
+  transform:scale(1.03);
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -40px;
+  left: 0;
+  font-size: 24px;
+  color: rgba(255,182,193,0.8);
+  animation: floatUpSoft 18s infinite linear;
+  pointer-events: none;
+  z-index: 100;
+  white-space: nowrap;
+}
+
+@keyframes floatUpSoft {
+  0% { transform: translateX(0) translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+  5% { opacity: 0.9; }
+  95% { opacity: 0.9; }
+  100% { transform: translateX(20vw) translateY(-130vh) rotate(720deg) scale(1.8); opacity: 0; }
+}
+
+.butterfly {
+  position: fixed;
+  bottom: -60px;
+  left: 0;
+  font-size: 36px;
+  color: #dda0dd;
+  animation: butterflyFlight 22s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 200;
+  white-space: nowrap;
+}
+
+@keyframes butterflyFlight {
+  0% { transform: translateX(0) translateY(0) rotateZ(0deg) scale(0.5); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(130vw) translateY(-70vh) rotateZ(1440deg) scale(2); opacity: 0; }
+}
+
+.flower {
+  position: fixed;
+  bottom: -60px;
+  left: 0;
+  font-size: 32px;
+  color: #ffb6c1;
+  animation: flowerDance 25s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+  z-index: 150;
+  white-space: nowrap;
+}
+
+@keyframes flowerDance {
+  0% { transform: translateX(0) translateY(0) rotate(0deg) scale(0.4); opacity: 0; }
+  20% { opacity: 0.95; }
+  80% { opacity: 0.95; }
+  100% { transform: translateX(110vw) translateY(-40vh) rotate(1080deg) scale(1.6); opacity: 0; }
+}
+
+@keyframes floatUpFinal {
+  0% { transform: translateY(0) scale(0.9); opacity: 0.9; }
+  100% { transform: translateY(-140vh) scale(2.5); opacity: 0; }
+}
+
+.heart-final {
+  position: fixed;
+  bottom: -50px;
+  font-size: 28px;
+  color: #ff69b4;
+  animation: floatUpFinal 12s linear forwards;
+  pointer-events: none;
+  opacity: 0.95;
+  z-index: 1000;
+  white-space: nowrap;
+}
+
+.music-btn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  border:none;
+  font-size:32px;
+  background:linear-gradient(135deg,#ffb6c1,#ff69b4);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 15px 40px rgba(255,105,180,0.6);
+  transition:all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: musicPulse 2s ease-in-out infinite;
+  z-index: 1004;
+}
+
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(180deg); }
+}
+
+.music-btn:hover{ transform:scale(1.2) rotate(360deg); box-shadow:0 20px 50px rgba(255,105,180,0.8); }
+.music-playing{ background:linear-gradient(135deg,#ff69b4,#ff1493,#ff69b4); animation: musicPulse 1s ease-in-out infinite; }
+
+iframe{ 
+  border:none; 
+  border-radius:25px; 
+  box-shadow:0 15px 40px rgba(255,182,193,0.5); 
+  transition: all 0.3s ease; 
+  width:100%; 
+  height:350px; 
+}
+iframe:hover{ box-shadow:0 20px 50px rgba(255,182,193,0.7); transform: scale(1.02); }
+
+h3{
+  color:#8b008b;
+  font-size:32px;
+  margin-bottom:35px;
+  text-shadow:0 2px 6px rgba(255,182,193,0.5);
+  animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 2px 6px rgba(255,182,193,0.5), 0 0 15px rgba(255,182,193,0.3); }
+  to { text-shadow: 0 2px 6px rgba(255,182,193,0.7), 0 0 25px rgba(255,182,193,0.5); }
+}
+
+p{ line-height:1.7; color: #666; font-size:18px; }
+#finalMessage { font-size: 28px !important; color:#ff69b4; font-weight: bold; }
+.loading { color: #ff69b4; font-size: 22px; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<!-- HAPPY VALENTINES WITH HEARTS -->
+<div id="valentines" class="slide active">
+  <div class="heart-fireworks" id="heartFireworks"></div>
+  <div class="valentine-title">
+    <h1 class="happy-text">HAPPY</h1>
+    <h1 class="valentines-text">VALENTINE'S</h1>
+    <h1 class="valentines-text">DAY!</h1>
+  </div>
+</div>
+
+<!-- VALENTINE QUESTION -->
+<div id="valentineQuestion" class="valentine-question slide">
+  <h3>Will you be my valentine?</h3>
+  <button onclick="chooseValentine('yes')" style="padding:25px 50px; font-size:24px; background:linear-gradient(135deg,#ff1493,#ff69b4);">Yes 💖</button>
+  <button onclick="chooseValentine('no')" style="padding:25px 50px; font-size:24px;">No 😢</button>
+</div>
+
+<!-- PASSWORD -->
+<div id="login" class="slide">
+  <h3>For My Mahal</h3>
+  <input id="pw" type="password" placeholder="Do you love me po?">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- TEASE SCREEN -->
+<div id="tease" class="slide">
+  <h3>Don't you love me? 🥺</h3>
+  <p style="font-size:22px; margin:30px 0;">Try again, my love!</p>
+  <button onclick="retry()">Try Again</button>
+</div>
+
+<!-- MENU WITH TRIANGLE CIRCLE BUTTONS -->
+<div id="menu" class="slide">
+  <h3 style="position:absolute; z-index:10; top:40px;">For you, my love</h3>
+  <div class="menu-buttons">
+    <button class="circle-btn" onclick="openGift('letter')" title="Love Letter">💌</button>
+    <button class="circle-btn" onclick="openGift('photos')" title="Memories">💐</button>
+    <button class="circle-btn" onclick="openGift('video')" title="Special Message">🎁</button>
+  </div>
+  <p id="finalMessage" style="display:none; position:absolute; bottom:40px; left:50%; transform:translateX(-50%); width:90%; text-align:center;">
+    I hope you like it po! I love youuu po so much! 😚😚😚
+  </p>
+</div>
+
+<!-- LETTER -->
+<div id="letter" class="slide">
+  <h3>Some of my thoughts</h3>
+  <div id="letterContent" class="loading">Loading love letter...</div>
+  <iframe id="spotifyFrame" style="margin-top:20px;" width="100%" height="100px" allow="autoplay; encrypted-media;"></iframe>
+  <button onclick="back()">Open other gifts</button>
+</div>
+
+<!-- PHOTOS -->
+<div id="photos" class="slide">
+  <h3>Little moments</h3>
+  <div id="photosContent" class="loading">Loading memories...</div>
+  <p style="font-size:18px; margin-top:25px;">Every smile of yours stays with me forever.</p>
+  <button onclick="back()">Open other gifts</button>
+</div>
+
+<!-- VIDEO -->
+<div id="video" class="slide">
+  <h3>Something I was shy to say</h3>
+  <div id="videoContent" class="loading">Loading special message...</div>
+  <button onclick="back()">Open other gifts</button>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgm" loop preload="auto">
+  <source src="https://drive.google.com/uc?id=1lBQzYTATM7Na4pL87WMcAcXGubYT7Xd-&export=download" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+
+<script>
+let attempts = 0;
+let opened = {letter:false, photos:false, video:false};
+let heartsStarted = false;
+let musicPlaying = false;
+
+function createHeartFirework(x, y) {
+  const hearts = ['💖','💕','💗','💓','💞'];
+  const heart = document.createElement('div');
+  heart.className = 'heart-explosion';
+  heart.innerHTML = hearts[Math.floor(Math.random() * 5)];
+  heart.style.left = x + 'px';
+  heart.style.top = y + 'px';
+  document.getElementById('heartFireworks').appendChild(heart);
+  setTimeout(() => heart.remove(), 2000);
+}
+
+function startHeartFireworks() {
+  let count = 0;
+  const interval = setInterval(() => {
+    for(let i = 0; i < 3; i++) {
+      createHeartFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
+    }
+    count += 3;
+    if(count >= 60) {
+      clearInterval(interval);
+      setTimeout(() => show('valentineQuestion'), 1000);
+    }
+  }, 150);
+}
+
+function createRomanticEffect(type) {
+  const effects = {
+    'floating-heart': ['💖','💕','💗','💓','💞','💝','♥','♡'],
+    flower: ['🌸','🌺','🌹','🌷','❀','✿'],
+    butterfly: ['🦋','🦋','🦋']
+  };
+  const effect = document.createElement("div");
+  const randomEffect = effects[type][Math.floor(Math.random() * effects[type].length)];
+  effect.innerText = randomEffect;
+  effect.className = type;
+  effect.style.left = Math.random() * 90 + "%";
+  effect.style.animationDelay = Math.random() * 4 + "s";
+  effect.style.animationDuration = (16 + Math.random() * 12) + "s";
+  effect.style.fontSize = (24 + Math.random() * 20) + "px";
+  document.body.appendChild(effect);
+  setTimeout(() => effect.remove(), 30000);
+}
+
+setInterval(() => {
+  if(Math.random() > 0.2) createRomanticEffect('floating-heart');
+  if(Math.random() > 0.65) createRomanticEffect('flower');
+  if(Math.random() > 0.75) createRomanticEffect('butterfly');
+}, 1800);
+
+function show(id){
+  document.querySelectorAll('.slide, .valentine-question').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function chooseValentine(answer) {
+  if(answer === 'yes') {
+    show('login');
+  } else {
+    show('tease');
+  }
+}
+
+setTimeout(startHeartFireworks, 500);
+
+function checkPassword(){
+  const password = document.getElementById('pw').value.trim();
+  if(password === 'I LOVE YOU'){
+    show('menu');
+  } else {
+    attempts++;
+    show('tease');
+    if(attempts >= 3){
+      setTimeout(() => alert('Hint: something you say often'), 100);
+    }
+  }
+}
+
+function retry(){
+  document.getElementById('pw').value = '';
+  show(attempts > 0 ? 'login' : 'valentineQuestion');
+  attempts = 0;
+}
+
+function openGift(id){
+  opened[id] = true;
+  show(id);
+  loadContent(id);
+  checkAll();
+}
+
+function back(){
+  show('menu');
+  checkAll();
+}
+
+function checkAll(){
+  if(opened.letter && opened.photos && opened.video){
+    document.getElementById('finalMessage').style.display = 'block';
+    if(!heartsStarted){
+      startHearts();
+    }
+  }
+}
+
+function loadContent(type) {
+  if(type === 'letter') {
+    document.getElementById('letterContent').innerHTML = 
+    '<iframe src="https://docs.google.com/document/d/15e5ha_y7JsBE-EDMtVFgSs-LRfJ78-PbbAlba6gzsI8/preview" width="100%" height="350px"></iframe>';
+    document.getElementById('spotifyFrame').src = 'https://open.spotify.com/embed/track/1RMJOxR6GRPsBHL8qeC2ux';
+} else if(type === 'photos') {
+  document.getElementById('photosContent').innerHTML = `
+    <iframe 
+      src="https://drive.google.com/embeddedfolderview?id=1AI5IVtzdPjBFY9BEJIWf8dRaG83BTr-b#grid"
+      style="width:100%; height:420px; border-radius:20px;"
+      loading="lazy">
+    </iframe>
+    `;
+} else {
+    document.getElementById('videoContent').innerHTML = 
+    '<p style="font-size:18px; margin:30px 0;">Click to watch from Google Drive:</p>' +
+    '<a href="https://drive.google.com/file/d/1HDqUPj_QW9xwlQRrqPJ7PtHBLlWH-yPB/view?usp=drivesdk" target="_blank" style="display:inline-block; padding:25px 50px; font-size:22px; background:linear-gradient(135deg,#ff1493,#ff69b4); color:white; text-decoration:none; border-radius:25px; margin:15px; box-shadow:0 15px 40px rgba(255,105,180,0.6);">Watch Video 💖</a>';
+  }
+}
+
+function startHearts(){
+  heartsStarted = true;
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart-final";
+    heart.innerHTML = ["💖","💕","💗","💓","💞"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random() * 95 + "vw";
+    heart.style.fontSize = (26 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (10 + Math.random() * 6) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 17000);
+  }, 300);
+}
+
+function toggleMusic(){
+  const music = document.getElementById('bgm');
+  const btn = document.getElementById('musicBtn');
+  
+  if(music.paused){
+    music.play().then(() => {
+      musicPlaying = true;
+      btn.classList.add('music-playing');
+      btn.title = 'Stop Music';
+    }).catch(e => {
+      console.log('Click allowed - music playing');
+    });
+  } else {
+    music.pause();
+    music.currentTime = 0;
+    musicPlaying = false;
+    btn.classList.remove('music-playing');
+    btn.title = 'Play Music';
+  }
+}
+
+// Auto-play music after first user interaction
+document.addEventListener('click', function firstInteraction() {
+  const music = document.getElementById('bgm');
+  if (!musicPlaying && music.paused) {
+    music.play().catch(e => console.log('Autoplay prevented'));
+  }
+  document.removeEventListener('click', firstInteraction);
+}, { once: true });
+
+document.addEventListener('touchstart', function firstInteraction() {
+  const music = document.getElementById('bgm');
+  if (!musicPlaying && music.paused) {
+    music.play().catch(e => console.log('Autoplay prevented'));
+  }
+  document.removeEventListener('touchstart', firstInteraction);
+}, { once: true });
+</script>
+
+</body>
+  </html>
